@@ -62,4 +62,4 @@ lm3=GibbsFW(FWdat$y,VAR=FWdat$Variety, ENV=FWdat$Environment,nchain=3)
 load("Gibbs_samps.rda")
 plot(samps)
 ```
-![plot of Bayesian samples](https://lian0090.github.io/figures/GibbsFW/lm1_fewline.png)
+![plot of Bayesian samples](https://lian0090.github.io/figures/GibbsFW/samps.png)
