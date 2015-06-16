@@ -30,7 +30,7 @@ plot(lm1)
 #To plot only a few lines
 plot(lm1,plotVAR=c("V1","V4","V5","V9"))
 ```
-![plot of lm2 few line](https://lian0090.github.io/figures/GibbsFW/lm1_fewline.png)
+![plot of lm1 few line](https://lian0090.github.io/figures/GibbsFW/lm1_fewline.png)
 
 
 ## Example 2 run Finlay-Wilkinson Regression by Gibbs Sampler with only one chain.
@@ -62,3 +62,4 @@ lm3=GibbsFW(FWdat$y,VAR=FWdat$Variety, ENV=FWdat$Environment,nchain=3)
 load("Gibbs_samps.rda")
 plot(samps)
 ```
+![plot of Bayesian samples](https://lian0090.github.io/figures/GibbsFW/lm1_fewline.png)
