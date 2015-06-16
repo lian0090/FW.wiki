@@ -24,13 +24,13 @@ lm1$fitted.values
 #To plot the fitted and observed variety performance across different environments
 plot(lm1)
 ```
-![plot lm1](https://www.dropbox.com/s/oy93wp4p5m011wn/plot%20of%20lm1.pdf?dl=0)
+![plot lm1](https://lian0090/github.io/figures/GibbsFW/plotlm1.pdf)
 
 ```R
 #To plot only a few lines
 plot(lm1,plotVAR=c("V1","V4","V5","V9"))
 ```
-![plot of lm2 few line](https://www.dropbox.com/s/or5uivopr02cu6h/plot%20of%20lm1%20few%20line.pdf?dl=0)
+![plot of lm2 few line](https://lian0090/github.io/figures/GibbsFW/plotlm1fewlines.pdf)
 
 
 ## Example 2 run Finlay-Wilkinson Regression by Gibbs Sampler with only one chain.
