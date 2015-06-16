@@ -24,7 +24,7 @@ lm1$fitted.values
 #To plot the fitted and observed variety performance across different environments
 plot(lm1)
 ```
-![plot lm1](https://lian0090.github.io/figures/GibbsFW/lm1.png)
+![plot lm1](https://www.dropbox.com/s/6dz9c5p7m4o7f8i/lm1.png?dl=0)
 
 ```R
 #To plot only a few lines
