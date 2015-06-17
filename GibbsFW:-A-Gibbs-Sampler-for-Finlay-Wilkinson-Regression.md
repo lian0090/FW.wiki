@@ -26,6 +26,10 @@ lm1$h
 #the fitted values can be obtained as
 lm1$fitted.values
 
+#The correlation between fitted values and the observed means of Genotype and Environment combinations can be obtained as:
+
+lm1$corfitted
+
 #To plot the fitted and observed variety performance across different environments
 plot(lm1)
 ```
@@ -50,6 +54,10 @@ lm2$Init1$h
 
 #the fitted values can be obtained as
 lm2$Init1$fitted.values
+
+#The correlation between fitted values and the observed means of Genotype and Environment combinations can be obtained as:
+
+lm2$Init1$corfitted
 
 #To plot the varieties performance on difference environments
 plot(lm2$Init1)
