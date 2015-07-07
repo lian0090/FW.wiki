@@ -11,12 +11,16 @@ install_github("lian0090/GibbsFW")
 ## Loading the package and data
 ```R
 library(GibbsFW)
-data(FWdat)
+data(wheat)
 ```
 
 ## Example 1 run Finlay-Wilkinson Regression by ordinary least squares
 ```R
-lm1=lmFW(FWdat$y,VAR=FWdat$Variety, ENV=FWdat$Environment)
+#fit the training data of wheat.Y50
+wheat.Y50_train=wheat.Y50[which(wheat.Y50$train==1),]
+
+  
+lm1=FW(wheat.Y50_train$y,VAR=wheat.Y50_train$VAR, ENV=wheat.Y50_train$ENV,method="OLS")
 
 #the estimated values of b, g, h can be obtained as 
 lm1$b
