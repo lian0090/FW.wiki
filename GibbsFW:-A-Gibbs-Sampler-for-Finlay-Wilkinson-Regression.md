@@ -16,12 +16,13 @@ data(wheat)
 
 ## Example analysis of wheat data set
 ```R
+attach(wheat.Y50)
 #fit yNA with OLS method
-lm1=FW(wheat.Y50$yNA,VAR=wheat.Y50$VAR, ENV=wheat.Y50$ENV,method="OLS")
+lm1=FW(yNA,VAR=VAR, ENV=ENV,method="OLS")
 #fit yNA with Gibbs method but do not include covariance matrix for g and b. By Default, only one chain is run for the Gibbs method, and the results is in Init1. 
-lm2=FW(wheat.Y50$yNA,VAR=wheat.Y50$VAR, ENV=wheat.Y50$ENV,method="Gibbs")$Init1
+lm2=FW(yNA,VAR=VAR, ENV=ENV,method="Gibbs")$Init1
 #fit yNA with Gibbs method: include covariance matrix for g and b, this is implemented by A=wheat.G50
-lm3=FW(wheat.Y50$yNA,VAR=wheat.Y50$VAR, ENV=wheat.Y50$ENV,method="Gibbs",A=wheat.G50)$Init1
+lm3=FW(yNA,VAR=VAR, ENV=ENV,method="Gibbs",A=wheat.G50)$Init1
 
 #the estimated values of b, g, h can be obtained as 
 lm1$b
@@ -40,36 +41,30 @@ lm2$yhat
 lm3$yhat
 
 #correlation between cell means of y and yhat for training data sets and validation data sets
-whNA=which(is.na(wheat.Y50$yNA))
-#training data sets for lm1
-ymean_train=aggregate(wheat.Y50$y[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
-yhat_train=aggregate(lm1$yhat[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
+whNA=which(is.na(yNA))
+#cell means for training data and validation data
+ymean_train=aggregate(y[-whNA],by=list(VAR[-whNA],ENV[-whNA]),mean)[,3]
+ymean_vali=aggregate(y[whNA],by=list(VAR[whNA],ENV[whNA]),mean)[,3]
+#yhat and cor(yhat, ymean) for lm1  
+yhat_train=aggregate(lm1$yhat[-whNA],by=list(VAR[-whNA],ENV[-whNA]),mean)[,3]
+yhat_vali=aggregate(lm1$yhat[whNA],by=list(VAR[whNA],ENV[whNA]),mean)[,3]
 cor(ymean_train,yhat_train)
 [1] 0.9397626
-
-#validation data sets for lm1 
-ymean_vali=aggregate(wheat.Y50$y[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
-yhat_vali=aggregate(lm1$yhat[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
 cor(yhat_vali,ymean_vali)
 [1] 0.5454864
-
-#training data sets for lm2
-yhat_train=aggregate(lm2$yhat[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
-cor(ymean_train,yhat_train)
-[1] 0.9339126
-
-#validation data sets for lm2 
-yhat_vali=aggregate(lm2$yhat[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
+#yhat and cor(yhat, ymean) for lm2 
+yhat_train=aggregate(lm2$yhat[-whNA],by=list(VAR[-whNA],ENV[-whNA]),mean)[,3]
+yhat_vali=aggregate(lm2$yhat[whNA],by=list(VAR[whNA],ENV[whNA]),mean)[,3]
 cor(yhat_vali,ymean_vali)
+[1] 0.9339126
+cor(ymean_train,yhat_train)
 [1] 0.6705459
 
-#training data sets for lm3
-yhat_train=aggregate(lm3$yhat[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
+#yhat and cor(yhat, ymean) for lm2 
+yhat_train=aggregate(lm3$yhat[-whNA],by=list(VAR[-whNA],ENV[-whNA]),mean)[,3]
+yhat_vali=aggregate(lm3$yhat[whNA],by=list(VAR[whNA],ENV[whNA]),mean)[,3]
 cor(ymean_train,yhat_train)
 [1] 0.9227712
-
-#validation data sets for lm3 
-yhat_vali=aggregate(lm3$yhat[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
 cor(yhat_vali,ymean_vali)
 [1] 0.714365
 
