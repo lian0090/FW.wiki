@@ -60,7 +60,7 @@ cor(yhat_vali,ymean_vali)
 cor(ymean_train,yhat_train)
 [1] 0.6705459
 
-#yhat and cor(yhat, ymean) for lm2 
+#yhat and cor(yhat, ymean) for lm3 
 yhat_train=aggregate(lm3$yhat[-whNA],by=list(VAR[-whNA],ENV[-whNA]),mean)[,3]
 yhat_vali=aggregate(lm3$yhat[whNA],by=list(VAR[whNA],ENV[whNA]),mean)[,3]
 cor(ymean_train,yhat_train)
