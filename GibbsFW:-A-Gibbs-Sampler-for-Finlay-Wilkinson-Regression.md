@@ -40,7 +40,7 @@ lm2$yhat
 lm3$yhat
 
 #correlation between cell means of y and yhat for training data sets and validation data sets
-whNA=which(wheat.Y50$train==0)
+whNA=which(is.na(wheat.Y50$yNA))
 #training data sets for lm1
 ymean_train=aggregate(wheat.Y50$y[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
 yhat_train=aggregate(lm1$yhat[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
