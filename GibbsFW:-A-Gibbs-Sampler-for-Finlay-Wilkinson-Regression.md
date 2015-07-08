@@ -69,7 +69,7 @@ cor(yhat_vali,ymean_vali)
 [1] 0.714365
 
 #To plot the fitted and observed variety performance across different environments
-plot(lm1,main="lm1")
+plot(lm1)
 ```
 ![plot lm1](https://lian0090.github.io/figures/GibbsFW/lm1.png)
 
