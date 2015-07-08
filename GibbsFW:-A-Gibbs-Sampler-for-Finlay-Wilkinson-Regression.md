@@ -41,17 +41,37 @@ lm3$yhat
 
 #correlation between cell means of y and yhat for training data sets and validation data sets
 whNA=which(wheat.Y50$train==0)
-#training data sets 
+#training data sets for lm1
 ymean_train=aggregate(wheat.Y50$y[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
 yhat_train=aggregate(lm1$yhat[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
 cor(ymean_train,yhat_train)
 [1] 0.9397626
 
-#validation data sets
+#validation data sets for lm1 
 ymean_vali=aggregate(wheat.Y50$y[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
 yhat_vali=aggregate(lm1$yhat[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
 cor(yhat_vali,ymean_vali)
 [1] 0.5454864
+
+#training data sets for lm2
+yhat_train=aggregate(lm2$yhat[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
+cor(ymean_train,yhat_train)
+[1] 0.9339126
+
+#validation data sets for lm2 
+yhat_vali=aggregate(lm2$yhat[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
+cor(yhat_vali,ymean_vali)
+[1] 0.6705459
+
+#training data sets for lm3
+yhat_train=aggregate(lm3$yhat[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
+cor(ymean_train,yhat_train)
+[1] 0.9227712
+
+#validation data sets for lm3 
+yhat_vali=aggregate(lm3$yhat[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
+cor(yhat_vali,ymean_vali)
+[1] 0.714365
 
 #To plot the fitted and observed variety performance across different environments
 plot(lm1)
