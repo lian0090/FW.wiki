@@ -14,27 +14,40 @@ library(GibbsFW)
 data(wheat)
 ```
 
-## Example 1 run Finlay-Wilkinson Regression by ordinary least squares
+## Example analysis of wheat data set
 ```R
-#fit the training data of wheat.Y50
-whNA=which(wheat.Y50$train==0)
+#fit yNA with OLS method
 lm1=FW(wheat.Y50$yNA,VAR=wheat.Y50$VAR, ENV=wheat.Y50$ENV,method="OLS")
+#fit yNA with Gibbs method but do not include covariance matrix for g and b. By Default, only one chain is run for the Gibbs method, and the results is in Init1. 
+lm2=FW(wheat.Y50$yNA,VAR=wheat.Y50$VAR, ENV=wheat.Y50$ENV,method="Gibbs")$Init1
+#fit yNA with Gibbs method: include covariance matrix for g and b, this is implemented by A=wheat.G50
+lm3=FW(wheat.Y50$yNA,VAR=wheat.Y50$VAR, ENV=wheat.Y50$ENV,method="Gibbs",A=wheat.G50)$Init1
 
 #the estimated values of b, g, h can be obtained as 
 lm1$b
 lm1$g
 lm1$h
+lm2$b
+lm2$g
+lm2$h
+lm3$b
+lm3$g
+lm3$h
 
 #yhat can be obtained as
 lm1$yhat
+lm2$yhat
+lm3$yhat
 
-#correlation between cell means of y and yhat for training data sets 
+#correlation between cell means of y and yhat for training data sets and validation data sets
+whNA=which(wheat.Y50$train==0)
+#training data sets 
 ymean_train=aggregate(wheat.Y50$y[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
 yhat_train=aggregate(lm1$yhat[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
 cor(ymean_train,yhat_train)
 [1] 0.9397626
 
-#correlation between cell means of y and yhat for validation data sets 
+#validation data sets
 ymean_vali=aggregate(wheat.Y50$y[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
 yhat_vali=aggregate(lm1$yhat[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
 cor(yhat_vali,ymean_vali)
@@ -52,31 +65,6 @@ plot(lm1,plotVAR=c("V1","V4","V5","V9"))
 ![plot of lm1 few line](https://lian0090.github.io/figures/GibbsFW/lm1_fewline.png)
 
 
-## Example 2 run Finlay-Wilkinson Regression by Gibbs Sampler with only one chain.
-By Default, only one chain is run by the GibbsFW function
-```R
-lm2=GibbsFW(FWdat$y,VAR=FWdat$Variety, ENV=FWdat$Environment)
-
-#the estimated values of b, g, h can be obtained as 
-lm2$Init1$b
-lm2$Init1$g
-lm2$Init1$h
-
-#the fitted values can be obtained as
-lm2$Init1$fitted.values
-
-#The correlation between fitted values and the observed means of Genotype and Environment combinations can be obtained as:
-
-lm2$Init1$corfitted
-
-#To plot the varieties performance on difference environments
-plot(lm2$Init1)
-
-
-#To plot only a few lines only
-plot(lm2$Init1,plotVAR=c("V1","V4","V5","V9"))
-
-```
 ## Example 3 run Finlay-Wilkinson Regression by Gibbs Sampler with two or more chains.
 ```R
 lm3=GibbsFW(FWdat$y,VAR=FWdat$Variety, ENV=FWdat$Environment,nchain=3)
