@@ -17,22 +17,28 @@ data(wheat)
 ## Example 1 run Finlay-Wilkinson Regression by ordinary least squares
 ```R
 #fit the training data of wheat.Y50
-wheat.Y50_train=wheat.Y50[which(wheat.Y50$train==1),]
-
-  
-lm1=FW(wheat.Y50_train$y,VAR=wheat.Y50_train$VAR, ENV=wheat.Y50_train$ENV,method="OLS")
+whNA=which(wheat.Y50$train==0)
+lm1=FW(wheat.Y50$yNA,VAR=wheat.Y50$VAR, ENV=wheat.Y50$ENV,method="OLS")
 
 #the estimated values of b, g, h can be obtained as 
 lm1$b
 lm1$g
 lm1$h
 
-#the fitted values can be obtained as
-lm1$fitted.values
+#yhat can be obtained as
+lm1$yhat
 
-#The correlation between fitted values and the observed means of Genotype and Environment combinations can be obtained as:
+#correlation between cell means of y and yhat for training data sets 
+ymean_train=aggregate(wheat.Y50$y[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
+yhat_train=aggregate(lm1$yhat[-whNA],by=list(wheat.Y50$VAR[-whNA],wheat.Y50$ENV[-whNA]),mean)[,3]
+cor(ymean_train,yhat_train)
+[1] 0.9397626
 
-lm1$corfitted
+#correlation between cell means of y and yhat for validation data sets 
+ymean_vali=aggregate(wheat.Y50$y[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
+yhat_vali=aggregate(lm1$yhat[whNA],by=list(wheat.Y50$VAR[whNA],wheat.Y50$ENV[whNA]),mean)[,3]
+cor(yhat_vali,ymean_vali)
+[1] 0.5454864
 
 #To plot the fitted and observed variety performance across different environments
 plot(lm1)
