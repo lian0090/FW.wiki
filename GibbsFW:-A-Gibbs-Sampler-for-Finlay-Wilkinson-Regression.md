@@ -106,8 +106,8 @@ yhat_vali=aggregate(lm5$yhat[whNA],by=list(VAR[whNA],ENV[whNA]),mean)[,3]
 [1] 0.690864
 ##fit more than one chain
 lm6=FW(y=yNA,VAR=VAR,ENV=ENV,nchain=2,seed=c(1:2),saveAt="lm6")
-lm7=FW(y=yNA,VAR=VAR,ENV=ENV,nchain=2,seed=c(1:2),saveAt="lm7",priorVar_e=0.36,priorVar_g=0.18,priorVar_h=0.74,priorVar_b=0.18)
-
+lm7=FW(y=y,VAR=VAR,ENV=ENV,nchain=2,seed=c(1:2),saveAt="lm7")
+lm8=FW(y=y,VAR=VAR,ENV=ENV,nchain=2,seed=c(1:2),saveAt="lm8",A=wheat.G50)
 
 #yhat and cor(yhat, ymean) for lm6 
 yhat_train=aggregate(lm6$yhat[-whNA,],by=list(VAR[-whNA],ENV[-whNA]),mean)[,-c(1:2)]
@@ -115,8 +115,6 @@ yhat_vali=aggregate(lm6$yhat[whNA,],by=list(VAR[whNA],ENV[whNA]),mean)[,-c(1:2)]
 cor(ymean_train,yhat_train)
 cor(yhat_vali,ymean_vali)
 load('lm6samps.rda')
-plot(samps)
-load('lm7samps.rda')
 plot(samps)
 ```
 
