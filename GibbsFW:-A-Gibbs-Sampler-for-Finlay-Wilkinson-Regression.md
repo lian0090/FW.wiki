@@ -20,9 +20,9 @@ attach(wheat.Y50)
 #fit yNA with OLS method
 lm1=FW(yNA,VAR=VAR, ENV=ENV,method="OLS")
 #fit yNA with Gibbs method but do not include covariance matrix for g and b. By Default, only one chain is run for the Gibbs method, and the results is in Init1. 
-lm2=FW(yNA,VAR=VAR, ENV=ENV,method="Gibbs")$Init1
+lm2=FW(yNA,VAR=VAR, ENV=ENV,method="Gibbs",seed=1)$Init1
 #fit yNA with Gibbs method: include covariance matrix for g and b, this is implemented by A=wheat.G50
-lm3=FW(yNA,VAR=VAR, ENV=ENV,method="Gibbs",A=wheat.G50)$Init1
+lm3=FW(yNA,VAR=VAR, ENV=ENV,method="Gibbs",A=wheat.G50,seed=1)$Init1
 
 #the estimated values of b, g, h can be obtained as 
 lm1$b
@@ -80,12 +80,39 @@ plot(lm1,plotVAR=c("V1","V4","V5","V9"))
 ![plot of lm1 few line](https://lian0090.github.io/figures/GibbsFW/lm1_fewline.png)
 
 
-## Example 3 run Finlay-Wilkinson Regression by Gibbs Sampler with two or more chains.
+## Example 3 run Finlay-Wilkinson Regression by Gibbs Sampler with different hyper-parameters
 ```R
-lm3=GibbsFW(FWdat$y,VAR=FWdat$Variety, ENV=FWdat$Environment,nchain=3)
-#plot the samples of Gibbs sampler and check convergence:
-#by default, the samples of parameters are stored in current working directory.
-load("Gibbs_samps.rda")
+vary=var(yNA,na.rm=T)
+lm4=FW(y=yNA,VAR=VAR,ENV=ENV,df=1,dfg=1,dfb=1,dfh=0.1)
+
+lmer1=lmer(yNA~(1|VAR)+(1|ENV))
+summary(lmer1)
+lm5=FW(y=yNA,VAR=VAR,ENV=ENV,df=1,dfg=1,dfb=1,dfh=0.1,priorVar_e=0.36,priorVar_g=0.18,priorVar_h=0.74, priorVar_b=0.18)
+
+
+#yhat and cor(yhat, ymean) for lm4  
+yhat_train=aggregate(lm4$yhat[-whNA],by=list(VAR[-whNA],ENV[-whNA]),mean)[,3]
+yhat_vali=aggregate(lm4$yhat[whNA],by=list(VAR[whNA],ENV[whNA]),mean)[,3]
+> cor(ymean_train,yhat_train)
+[1] 0.9323741
+> cor(yhat_vali,ymean_vali)
+[1] 0.6738106
+#yhat and cor(yhat, ymean) for lm5 
+yhat_train=aggregate(lm5$yhat[-whNA],by=list(VAR[-whNA],ENV[-whNA]),mean)[,3]
+yhat_vali=aggregate(lm5$yhat[whNA],by=list(VAR[whNA],ENV[whNA]),mean)[,3]
+> cor(ymean_train,yhat_train)
+[1] 0.9292865
+> cor(yhat_vali,ymean_vali)
+[1] 0.7029482
+##fit more than one chain
+lm6=FW(y=yNA,VAR=VAR,ENV=ENV,nchain=2,seed=1)
+#yhat and cor(yhat, ymean) for lm6 
+yhat_train=aggregate(lm6$yhat[-whNA,],by=list(VAR[-whNA],ENV[-whNA]),mean)[,3:4]
+yhat_vali=aggregate(lm6$yhat[whNA,],by=list(VAR[whNA],ENV[whNA]),mean)[,3:4]
+cor(ymean_train,yhat_train)
+cor(yhat_vali,ymean_vali)
+load('samps.rda')
 plot(samps)
 ```
+
 ![plot of Bayesian samples](https://lian0090.github.io/figures/GibbsFW/samps.png)
