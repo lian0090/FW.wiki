@@ -5,12 +5,12 @@ We wrote this R package to simultaneously estimate the environment effect and th
 In R type the following command:
 ```R
 library(devtools)
-install_github("lian0090/GibbsFW")
+install_github("lian0090/FW")
 ```
 
 ## Loading the package and data
 ```R
-library(GibbsFW)
+library(FW)
 data(wheat)
 ```
 
