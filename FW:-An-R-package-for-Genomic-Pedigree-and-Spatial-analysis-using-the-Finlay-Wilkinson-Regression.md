@@ -15,29 +15,12 @@ data(wheat)
 
 ## Example analysis of wheat data set
 ```R
-attach(wheat.Y50)
-#fit yNA with OLS method
-lm1=FW(yNA,VAR=VAR, ENV=ENV,method="OLS")
-#fit yNA with Gibbs method but do not include covariance matrix for g and b. By Default, only one chain is run for the Gibbs method, and the results is in Init1. 
-lm2=FW(yNA,VAR=VAR, ENV=ENV,method="Gibbs",seed=1,saveAt="lm2")
-#fit yNA with Gibbs method: include covariance matrix for g and b, this is implemented by A=wheat.G50
-lm3=FW(yNA,VAR=VAR, ENV=ENV,method="Gibbs",A=wheat.G50,seed=1,saveAt="lm3")
+attach(wheat.Y)
+OLS=FW(y=y,VAR=VAR,ENV=ENV, method="OLS")
+GibbsI=FW( y=y,VAR=VAR,ENV=ENV,   method="Gibbs",seed=12345,saveAt="GibbsI")
+GibbsA=FW(y=y,VAR=VAR,ENV=ENV, method="Gibbs",A=wheat.G,seed=12345, saveAt="GibbsA")
 
-#the estimated values of b, g, h can be obtained as 
-lm1$b
-lm1$g
-lm1$h
-lm2$b
-lm2$g
-lm2$h
-lm3$b
-lm3$g
-lm3$h
 
-#yhat can be obtained as
-lm1$yhat
-lm2$yhat
-lm3$yhat
 
 #correlation between cell means of y and yhat for training data sets and validation data sets
 whNA=which(is.na(yNA))
